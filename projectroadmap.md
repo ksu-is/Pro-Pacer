@@ -10,7 +10,7 @@
 -[X] Implement time string formatting
 -[X] Implement elevation adjustment logic
 -[X] Add 'projectroadmap.md' to track project progress
--[] Add interactive CLI menu for user inputs
+-[X] Add interactive CLI menu for user inputs
 -[] Format split output table for terminal display
 
 ## Sprint 3: Refinement and Validation
