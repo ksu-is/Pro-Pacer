@@ -19,7 +19,9 @@ COURSES = {
     "elevation": [25, -75, -112, 72, 48, -10, -46],
     },
     "Publix Half Marathon": {"distance": 13.1,
-    "elevation": [46, -57, 0, -24, 46, -18, -66, -54, 108, -62, 68, 62, -56, -1], },  
+    "elevation": [46, -57, 0, -24, 46, -18, -66, -54, 108, -62, 68, 62, -56, -1], },
+    "Polar Bear 5K": {"distance": 3.1,
+    "elevation": [-3, 3, -15, 6], },  
 }
 
 def parse_pace(text):
@@ -62,6 +64,16 @@ def build_splits(pace_sec, distance, elevation):
     shift_per_mile = (sum(raw_times) - target_total) / distance
     return [(length, t - shift_per_mile * length)
             for length, t in zip(lengths, raw_times)]
+
+def main():
+    print("=== RACE SPLIT PLANNER ===\n")
+    names = list(COURSES)
+    for i, name in enumerate(names, start = 1):
+        print(f"{i}. {name}")
+    choice = int(input("\nPick a course number: ")) - 1
+    course = COURSES[names[choice]]
+
+
 
 
 
