@@ -37,7 +37,7 @@ def format_time(total_seconds):
     return f"{minutes}:{seconds:02d}"
 
 def adjustment(elv_change):
-    """Seconds to add (or dedeuct) for a mile's elevation change"""
+    """Seconds to add (or deduct) for a mile's elevation change"""
     if elv_change >= 0:
         return (elv_change / 100) * UPHILL_SEC
     return (elv_change / 100) * DOWNHILL_SEC
