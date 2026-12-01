@@ -11,9 +11,9 @@
 -[X] Implement elevation adjustment logic
 -[X] Add 'projectroadmap.md' to track project progress
 -[X] Add interactive CLI menu for user inputs
--[] Format split output table for terminal display
+-[X] Format split output table for terminal display
 
 ## Sprint 3: Refinement and Validation
--[] Add input error handling and validation
--[] Polish user interface output
--[] Final testing and documentation
+-[X] Add input error handling and validation
+-[X] Polish user interface output
+-[X] Final testing and documentation
