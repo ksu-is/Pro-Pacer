@@ -21,7 +21,9 @@ COURSES = {
     "Publix Half Marathon": {"distance": 13.1,
     "elevation": [46, -57, 0, -24, 46, -18, -66, -54, 108, -62, 68, 62, -56, -1], },
     "Polar Bear 5K": {"distance": 3.1,
-    "elevation": [-3, 3, -15, 6], },  
+    "elevation": [-3, 3, -15, 6], },
+    "Chattahoochee Road Race 10K": {"distance": 6.2,
+    "elevation": [5, -60, 63, -4, -53, -22, -68], }, 
 }
 
 def parse_pace(text):
@@ -73,6 +75,33 @@ def main():
     choice = int(input("\nPick a course number: ")) - 1
     course = COURSES[names[choice]]
 
+    if len(course["elevation"]) != math.ceil(course["distance"]):
+        """When entering your own course, will provide error message if elevation values are not fully entered
+        (i.e. entering 6 elevations for a 10K race when you need 7 to include the partial mile)"""
+        print("Course data error: need one elevation value per mile.")
+        return
+
+    pace_sec = parse_pace(input("Enter your average race pace per mile (0:00): "))
+    splits = build_splits(pace_sec, course["distance"], course["elevation"])
+
+    print(f"\n{names[choice]} | goal pace {format_time(pace_sec)}/mi\n")
+    print(f"{'Mile': <6}{'Elev (ft)': >10}{'Pace/mi': >10}{'Split': >9}{'Total': >10}")
+    print("-" * 45)
+
+    total = 0
+    distance_so_far = 0
+    for (length, seconds), change in zip(splits, course["elevation"]):
+        total += seconds
+        distance_so_far += length
+        pace_this_seg = seconds / length
+        print(f"{distance_so_far: < 6.2f}{change: >+10}{format_time(pace_this_seg): >10}"
+              f"{format_time(seconds): >9}{format_time(total): >10}")
+
+    print("-" * 45)
+    print(f"Finish Time: {format_time(total)}")
+
+if __name__ == "__main__":
+    main()
 
 
 
